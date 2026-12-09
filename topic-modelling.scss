@@ -1,0 +1,299 @@
+/*-- scss:defaults --*/
+
+/*-- scss:rules --*/
+
+/* Diagrams for the Topic Modelling chapter (topic_modelling.qmd). Every class starts with
+   tm-, so nothing here touches other pages. Colours: black for structure, orange for flow and
+   emphasis, and one colour per tool (R turquoise, Python midnight blue, Claude Code orange). */
+
+$tm-ink: #232323;
+$tm-grey: #707070;
+$tm-line: #dcdcdc;
+$tm-bg: #f7f7f7;
+$tm-accent: #FF5D17;
+$tm-tint: #fff2eb;
+$tm-r: #1C7E76;
+$tm-py: #191970;
+$tm-cc: #FF5D17;
+
+.tm-figure {
+  container-type: inline-size;     /* lets the diagrams respond to their own width (see below) */
+  margin: 1.75rem 0 2rem;
+  color: $tm-ink;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.tm-caption {
+  color: $tm-grey;
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+/* ---- shared pieces ---- */
+
+.tm-card {
+  position: relative;
+  background: #fff;
+  border: 1px solid $tm-line;
+  border-top: 4px solid $tm-ink;
+  border-radius: 6px;
+  padding: 0.7rem 0.75rem 0.75rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.tm-card h4, .tm-title {
+  font-size: 0.86rem;
+  line-height: 1.25;
+  font-weight: 600;
+  margin: 0 0 0.3rem;
+  color: $tm-ink;
+}
+
+.tm-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: $tm-ink;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.tm-desc {
+  color: $tm-grey;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+.tm-tool {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1.5px solid currentColor;
+}
+.tm-r  { color: $tm-r; }
+.tm-py { color: $tm-py; }
+.tm-cc { color: $tm-cc; }
+
+.tm-loop {
+  display: inline-block;
+  margin-top: 0.45rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: $tm-tint;
+  color: darken($tm-accent, 18%);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+/* Arrow drawn in the gap to the right of a card */
+@mixin tm-arrow-right($gap) {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(-0.5 * #{$gap} - 0.3rem);
+  width: 0.55rem;
+  height: 0.55rem;
+  border-top: 2.5px solid $tm-accent;
+  border-right: 2.5px solid $tm-accent;
+  transform: translateY(-50%) rotate(45deg);
+}
+@mixin tm-arrow-down($gap) {
+  top: auto;
+  right: auto;
+  left: 50%;
+  bottom: calc(-0.5 * #{$gap} - 0.3rem);
+  transform: translateX(-50%) rotate(135deg);
+}
+
+/* ---- 1. Pipeline strip (Start here) ---- */
+
+.tm-pipeline {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  column-gap: 1.1rem;
+  row-gap: 0.6rem;
+}
+.tm-pipeline .tm-card { display: flex; flex-direction: column; align-items: flex-start; padding: 0.6rem 0.6rem 0.65rem; }
+.tm-pipeline .tm-card:not(:nth-child(7))::after { @include tm-arrow-right(1.1rem); }
+.tm-pipeline .tm-card.tm-is-loop { border-top-color: $tm-accent; }
+.tm-band {
+  grid-row: 2;
+  border-top: 3px solid currentColor;
+  padding-top: 0.3rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tm-pipeline .tm-tool { display: none; }
+
+/* ---- 2. Five steps with pictures (concepts) ---- */
+
+.tm-steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+.tm-steps .tm-card:not(:last-child)::after { @include tm-arrow-right(1.4rem); }
+.tm-pic {
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  background: $tm-bg;
+  border-radius: 4px;
+  margin: 0.2rem 0 0.55rem;
+  overflow: hidden;
+}
+.tm-pic svg { display: block; width: 100%; height: 100%; }
+.tm-chip {
+  display: inline-block;
+  background: #fff;
+  border: 1px solid $tm-line;
+  border-radius: 4px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.68rem;
+  text-align: center;
+}
+.tm-mono { font-family: Monaco, ui-monospace, Menlo, monospace; font-size: 0.64rem; color: $tm-py; }
+.tm-bar {
+  height: 0.55rem;
+  border-radius: 2px;
+  background: $tm-ink;
+}
+.tm-bar-label { font-size: 0.64rem; color: $tm-grey; margin-left: 0.3rem; }
+.tm-bar-row { display: flex; align-items: center; width: 88%; }
+.tm-kw { background: $tm-tint; border-color: lighten($tm-accent, 25%); color: darken($tm-accent, 20%); }
+.tm-badge {
+  background: $tm-ink;
+  color: #fff;
+  border-radius: 4px;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---- 3. Vertical stepper (workflow) ---- */
+
+.tm-stepper { position: relative; padding-left: 0; list-style: none; margin: 0; }
+.tm-stage {
+  display: grid;
+  grid-template-columns: 2.4rem 1fr;
+  column-gap: 0.75rem;
+  position: relative;
+  padding-bottom: 0.9rem;
+}
+.tm-stage::before {               /* the line linking the numbers */
+  content: "";
+  position: absolute;
+  left: calc(1.2rem - 1px);
+  top: 1.9rem;
+  bottom: 0;
+  width: 2px;
+  background: $tm-line;
+}
+.tm-stage:last-child::before { display: none; }
+.tm-stage .tm-num {
+  width: 2.4rem; height: 2.4rem; font-size: 0.9rem; margin: 0;
+  background: #fff; color: $tm-ink; border: 2.5px solid currentColor;
+}
+.tm-stage.tm-r .tm-num  { color: $tm-r; }
+.tm-stage.tm-py .tm-num { color: $tm-py; }
+.tm-stage.tm-cc .tm-num { color: $tm-cc; }
+.tm-stage .tm-card { border-top: 1px solid $tm-line; border-left: 4px solid currentColor; }
+.tm-stage-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; }
+.tm-stage-head .tm-tool { margin-top: 0; }
+.tm-out { font-size: 0.76rem; color: $tm-ink; margin-top: 0.35rem; }
+.tm-out code { font-size: 0.72rem; }
+.tm-stage .tm-desc { color: $tm-grey; }
+.tm-back {
+  margin: -0.35rem 0 0.9rem 3.15rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: darken($tm-accent, 18%);
+}
+.tm-back::before { content: "↺ "; font-size: 0.95rem; }
+.tm-legend { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.9rem; }
+.tm-legend .tm-tool { margin-top: 0; }
+
+/* ---- 4. Handover loop ---- */
+
+.tm-handover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: stretch;
+}
+.tm-handover > *:not(:last-child)::after { @include tm-arrow-right(1.4rem); }
+.tm-handover > * { position: relative; }
+.tm-loopbox {
+  border: 2px dashed $tm-accent;
+  border-radius: 8px;
+  padding: 1.6rem 0.6rem 0.6rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  background: rgba(255, 93, 23, 0.03);
+}
+.tm-loopbox-label {
+  position: absolute;
+  top: 0.35rem;
+  left: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: darken($tm-accent, 18%);
+}
+.tm-loopbox-label::before { content: "↺ "; font-size: 0.95rem; }
+.tm-card.tm-you { border-top-color: $tm-accent; background: $tm-tint; }
+
+/* ---- fitting the text column ----
+   These respond to the diagram's own width, not the window's: the text column sits between
+   two sidebars, so it is much narrower than the window. */
+
+/* A typical desktop text column (about 750px): tighten the cards so the rows still fit. */
+@container (max-width: 900px) {
+  .tm-pipeline { column-gap: 0.85rem; }
+  .tm-pipeline .tm-card { padding: 0.5rem 0.45rem 0.55rem; }
+  .tm-steps, .tm-handover { gap: 1.1rem; }
+  .tm-title { font-size: 0.8rem; }
+  .tm-desc { font-size: 0.74rem; overflow-wrap: anywhere; }
+  .tm-loop { font-size: 0.64rem; padding: 0.1rem 0.3rem; }
+  .tm-loopbox-label { font-size: 0.64rem; }
+}
+
+/* Narrow columns: stack everything vertically. */
+@container (max-width: 640px) {
+  .tm-pipeline, .tm-steps, .tm-handover { grid-template-columns: 1fr; row-gap: 1.4rem; }
+  .tm-pipeline .tm-card:not(:nth-child(7))::after,
+  .tm-steps .tm-card:not(:last-child)::after,
+  .tm-handover > *:not(:last-child)::after { @include tm-arrow-down(1.4rem); }
+  .tm-band { display: none; }
+  .tm-pipeline .tm-tool { display: inline-block; }
+  .tm-loopbox { grid-template-columns: 1fr; }
+}
+
+/* ---- 5. Example 2-D map (model section) ---- */
+
+.tm-umap, .tm-chart { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* ---- dark mode: the diagrams are drawn for a light background, so give them one ---- */
+
+.quarto-dark .tm-figure {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.quarto-dark .tm-figure a { color: #2a6fb0; }

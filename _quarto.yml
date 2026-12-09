@@ -34,6 +34,7 @@ book:
         - project_management.qmd
         - project_players.qmd
         - python_environments.qmd
+        - topic_modelling.qmd
     - text: "---"
     - part: "Data Exploration"
       chapters:
@@ -76,8 +77,8 @@ format:
     code-block-bg: true
     code-block-border-left: true
     theme: 
-      light: lumen
-      dark: [lumen, theme-dark.scss]
+      light: [lumen, topic-modelling.scss]
+      dark: [lumen, theme-dark.scss, topic-modelling.scss]
   # pdf:
   #   documentclass: scrreprt
 
